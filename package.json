@@ -1,0 +1,26 @@
+{
+  "name": "pi-tether-grep",
+  "version": "0.1.0",
+  "description": "Pi-first Tether Grep skill for evidence-first local repository research and verified Python execution.",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi-skill",
+    "agent-skill",
+    "repository-research",
+    "python"
+  ],
+  "homepage": "https://github.com/zakstak/pi-tether-grep#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakstak/pi-tether-grep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zakstak/pi-tether-grep/issues"
+  },
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  }
+}
