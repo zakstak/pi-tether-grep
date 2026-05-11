@@ -6,7 +6,7 @@ compatibility: Requires local file inspection tools, shell command access when n
 metadata:
   author: zak
   version: "0.1.0"
-  source: https://github.com/zakstak/tether-grep
+  source: https://github.com/zakstak/pi-tether-grep
 ---
 
 # Tether Grep
@@ -17,7 +17,7 @@ Use this skill when the task depends on staying anchored to local files, project
 
 Keep the agent grounded in real repository state, then let it answer, edit, and verify work with direct local evidence.
 
-This is a Pi-first skill package. It should stay a skill, not become a mini platform. Do not add orchestration, wrappers, helper scripts, or cross-run state unless a task reveals a real capability gap.
+This is a Pi-first skill package. It should stay a skill, not become a mini platform. Do not add orchestration, wrappers, helper files, or cross-run state. A single lightweight repo-maintenance validation command in `package.json` is allowed when it stays dependency-free and local.
 
 ## Good Fits
 

@@ -42,13 +42,14 @@ pi --skill ./skills/tether-grep/SKILL.md
 
 ## Development
 
-This package intentionally has no runtime dependencies or helper scripts. The skill is self-contained and follows Pi's Agent Skills-compatible `SKILL.md` format.
+This package intentionally has no runtime dependencies. The skill is self-contained and follows Pi's Agent Skills-compatible `SKILL.md` format.
 
-Validate the package shape manually:
+Use `npm run validate` as the primary local check, with `npm run validate:manifest` and `npm run validate:pack` as focused sub-checks.
 
 ```bash
-find skills -name SKILL.md -print
-node -e 'const p=require("./package.json"); if(!p.pi?.skills?.length) process.exit(1)'
+npm run validate
+npm run validate:manifest
+npm run validate:pack
 ```
 
 ## License
