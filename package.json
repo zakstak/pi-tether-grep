@@ -1,14 +1,13 @@
 {
   "name": "pi-tether-grep",
   "version": "0.1.0",
-  "description": "Pi-first Tether Grep skill for evidence-first local repository research and verified Python execution.",
+  "description": "Pi-first Tether Grep skill for evidence-first local repository research and grounded local workspace implementation.",
   "license": "MIT",
   "keywords": [
     "pi-package",
     "pi-skill",
     "agent-skill",
-    "repository-research",
-    "python"
+    "repository-research"
   ],
   "homepage": "https://github.com/zakstak/pi-tether-grep#readme",
   "repository": {
@@ -21,8 +20,9 @@
   "scripts": {
     "validate:manifest": "node -e 'const fs=require(\"fs\");const p=require(\"./package.json\");const skill=\"skills/tether-grep/SKILL.md\";if(p.name!==\"pi-tether-grep\") throw new Error(\"name\");if(p.homepage!==\"https://github.com/zakstak/pi-tether-grep#readme\") throw new Error(\"homepage\");if((p.repository||{}).url!==\"git+https://github.com/zakstak/pi-tether-grep.git\") throw new Error(\"repository.url\");if((p.bugs||{}).url!==\"https://github.com/zakstak/pi-tether-grep/issues\") throw new Error(\"bugs.url\");if(!Array.isArray(p.pi&&p.pi.skills)||!p.pi.skills.includes(\"./skills\")) throw new Error(\"pi.skills\");if(!fs.existsSync(skill)) throw new Error(\"skills/tether-grep/SKILL.md\");console.log(\"validate:manifest ok\")'",
     "validate:skill-meta": "node -e 'const fs=require(\"fs\");const p=require(\"./package.json\");const s=fs.readFileSync(\"skills/tether-grep/SKILL.md\",\"utf8\");const fm=s.match(/^---\\n([\\s\\S]*?)\\n---\\n/);if(!fm) throw new Error(\"front matter\");const name=fm[1].match(/^name:\\s*(.+)$/m);if(!name) throw new Error(\"name\");if(name[1].trim()!==\"tether-grep\") throw new Error(\"name\");const version=fm[1].match(/^\\s*version:\\s*\"?([^\"\\n]+)\"?/m);if(!version) throw new Error(\"metadata.version\");if(version[1].trim()!==p.version) throw new Error(\"metadata.version\");const source=fm[1].match(/^\\s*source:\\s*(.+)$/m);if(!source) throw new Error(\"metadata.source\");if(source[1].trim()!==\"https://github.com/zakstak/pi-tether-grep\") throw new Error(\"metadata.source\");console.log(\"validate:skill-meta ok\")'",
+    "validate:content": "node -e 'const fs=require(\"fs\");const pkgText=fs.readFileSync(\"package.json\",\"utf8\");const readme=fs.readFileSync(\"README.md\",\"utf8\");const skill=fs.readFileSync(\"skills/tether-grep/SKILL.md\",\"utf8\");const term=(...parts)=>parts.join(\"\");const banned=[term(\"P\",\"ython\"),term(\"p\",\"ython3\"),term(\"verified \",\"P\",\"ython\"),term(\"P\",\"ython \",\"Writing \",\"Mode\"),term(\"P\",\"ython \",\"Rules\")];for(const t of banned){for(const [file,text] of [[\"package.json\",pkgText],[\"README.md\",readme],[\"skills/tether-grep/SKILL.md\",skill]]){if(text.includes(t)) throw new Error(\"banned term \"+t+\" in \"+file)}}const p=JSON.parse(pkgText);const kw=term(\"p\",\"ython\");if((p.keywords||[]).includes(kw)) throw new Error(\"keyword \"+kw);for(const [label,text,anchors] of [[\"README.md\",readme,[\"grounded local workspace implementation when needed\",\"This package intentionally has no runtime dependencies.\"]],[\"skills/tether-grep/SKILL.md\",skill,[\"Default to research mode first.\",\"If a required file, directory, or command is missing, stop and report the blocker plainly.\"]]]){for(const anchor of anchors){if(!text.includes(anchor)) throw new Error(\"missing anchor \"+anchor+\" in \"+label)}}console.log(\"validate:content ok\")'",
     "validate:pack": "node -e 'const {execFileSync}=require(\"child_process\");const raw=execFileSync(\"npm\",[\"pack\",\"--json\",\"--dry-run\"],{encoding:\"utf8\"}).trim();let parsed;try{parsed=JSON.parse(raw);}catch(err){throw new Error(\"pack JSON parse failed: \"+err.message)};const entry=Array.isArray(parsed)?parsed[0]:parsed;if(!entry||typeof entry!==\"object\") throw new Error(\"pack JSON missing first entry\");const files=Array.isArray(entry.files)?entry.files.map((file)=>typeof file===\"string\"?file:file&&typeof file.path===\"string\"?file.path:file&&typeof file.name===\"string\"?file.name:null).filter(Boolean):[];for(const required of [\"package.json\",\"README.md\",\"skills/tether-grep/SKILL.md\"]){if(!files.includes(required)) throw new Error(\"missing from pack: \"+required)}console.log(\"validate:pack ok\")'",
-    "validate": "npm run validate:manifest && npm run validate:skill-meta && npm run validate:pack"
+    "validate": "npm run validate:manifest && npm run validate:skill-meta && npm run validate:content && npm run validate:pack"
   },
   "pi": {
     "skills": [
